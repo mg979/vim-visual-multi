@@ -3,9 +3,10 @@ if &compatible
 endif
 
 set runtimepath=$VIMRUNTIME
+" Keep Vim's bundled packages available without loading user packages.
+let &packpath = &runtimepath
 cd `=expand('<sfile>:p:h')`
 set runtimepath^=.
-silent! set packpath=
 
 syntax enable
 
